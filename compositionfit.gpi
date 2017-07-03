@@ -1,0 +1,16 @@
+set term pdfcairo
+set output 'compositionfit.pdf'
+Min = 0.498 # where binning starts
+Max = 0.502 # where binning ends
+n = 20 # the number of bins
+width = (Max-Min)/n # binwidth
+bin(x) = width*(floor((x-Min)/width)+0.5) + Min
+set boxwidth width
+set style fill solid 0.5
+set xlabel 'Composition'
+set ylabel 'Frequency'
+mu = 0.49996
+s = 8.9716e-04
+f(x) = exp(-(x-mu)**2/(2*s**2))/s/sqrt(2*pi)
+plot 'compositionfit_errors.txt' u (bin($1)):(1.0) smooth freq with boxes notitle, f(x)*(Max-Min)*1000/n notitle
+#plot 'compositionfit_errors.txt' u (bin($1)):(1.0) smooth freq with boxes notitle

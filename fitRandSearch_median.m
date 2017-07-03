@@ -1,0 +1,3 @@
+function y = fitRandSearch_median(ctx)
+  y = ctx.pop(round(ctx.npop/2),:);
+end
