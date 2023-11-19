@@ -53,7 +53,7 @@ calculate anything.
 
 
 The material data type is the same as Zmaterial, but Z is replaced by sf_a,
-sf_b, sf_c, B and hoenl. hoenl contains the Hönl corrections in a column
+sf_b, sf_c, B and hoenl. hoenl contains the HÃ¶nl corrections in a column
 vector. Btable contains the Debye B-coefficients in a column vector. sf_a,
 sf_b and sf_c contain the coefficients to calculate scattering factors. sf_a
 and sf_b are nxm matrices where n is the number of atoms and m is the number
